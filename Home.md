@@ -1,1 +1,3 @@
-Welcome to the Adaptive_control_pendulum wiki!
+The equation for the pendulum is given by:  
+
+$$ml^{2} \ddot{q} + \beta \dot{q} + mgl\sin(q)=\tau$$
