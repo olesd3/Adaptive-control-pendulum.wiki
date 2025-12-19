@@ -174,15 +174,16 @@ $\Gamma=\text{diag} \left(1,10,10\right) $, the initial guess of a being $10\cdo
 and $q_d$ was stepped between the values
 $-60^\circ$, $+60^\circ$ and $0^\circ$.
 
-<img width="958" height="1032" alt="bilde" src="https://github.com/user-attachments/assets/9b439878-e5ce-4fcf-b5b5-6d2d37f7395c" />
+<img width="600" height="800" alt="bilde" src="https://github.com/user-attachments/assets/9b439878-e5ce-4fcf-b5b5-6d2d37f7395c" />
 
 The behaviour of the controller coefficient estimates:
 
-<img width="958" height="1032" alt="bilde" src="https://github.com/user-attachments/assets/1dc3801d-22d2-4daf-a05a-b91a8e1b9bd5" />
+<img width="1000" height="800" alt="bilde" src="https://github.com/user-attachments/assets/1dc3801d-22d2-4daf-a05a-b91a8e1b9bd5" />
 
 A similar test was conducted, only now, measurement noise was added to q. 
 
-<img width="957" height="1033" alt="bilde" src="https://github.com/user-attachments/assets/5d4559e9-a187-4d99-9dc0-40f2a3d5e5f3" />
+<img width="600" height="800" alt="bilde" src="https://github.com/user-attachments/assets/f1159c23-2086-41c4-a4a2-91dea59d1ca5" />
+
 
 
 
