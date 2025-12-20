@@ -26,3 +26,6 @@ From this we can see an erratic behaviour of the input, where abrupt changes are
 
 The chattering was dealt with by introducting a \sigma modification to the adapting law. However the erratic behaviour with the spikes is harder to address. Attempts here were made to send the input through a first order LP-filter, but this resulted in lag and ultimately instability.  
 
+One other solution, instead of filtering the output from the adaptive controller, one could instead try to develop state estimation for q and $\dot{q}$, where the measurements is the noisy measurement of q. We could use a kalmanfilter. If we are to use a kalmanfilter, it would be best to use a discrete kalmanfilter, since it allows the measurements to arrive at distinct sampling instants, which is more realistic. However, it is problematic to combine my current continous model with a discrete model. 
+
+
