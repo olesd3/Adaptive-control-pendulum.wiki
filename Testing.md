@@ -28,14 +28,42 @@ The chattering was dealt with by introducting a \sigma modification to the adapt
 
 One other solution, instead of filtering the output from the adaptive controller, one could instead try to develop state estimation for q and $\dot{q}$, where the measurements is the noisy measurement of q. We could use a kalmanfilter. If we are to use a kalmanfilter, it would be best to use a discrete kalmanfilter, since it allows the measurements to arrive at distinct sampling instants, which is more realistic. In a model-based kalman filter, one has to state the system matrix A. One can also choose an optional input matrix B. With our pendulum system, the state matrices A and B could be obtained from the pendulum equation. However since we impose that the physical parameters are unknown, this is more difficult. Furthermore, our adaptive algorithm is direct, meaning we can't for certain know that the controller coefficients converge to the right values, and can thus through algebra obtain the physical parameters. 
 
-It would then be advantageous to use an observer/filter that didn't require a detailed system model. The most prominent choices would then be either to use a mass-damper surrogate model or to use a alpha-beta filter. According to ChatGPT, both are used in practice. A mass-damper is used when you want aggressive noise suppression, motion is intermittent or slow and you want tuning simplicity (adjust only $\tau$). The alpha-beta observer is used when you opt for minimum phase lag, the velocity is frequently non-zero, and you want good transient tracking. In our case, since we have a quite small pendulum, where the velocity can reach high values, it makes more sense to go for an alpha-beta filter.
+It would then be advantageous to use an observer/filter that didn't require a detailed system model. The most prominent choices would then be either to use a mass-damper surrogate model or to use a alpha-beta filter. According to ChatGPT, both are used in practice. A mass-damper is used when you want aggressive noise suppression, motion is intermittent or slow and you want tuning simplicity. The alpha-beta observer is used when you opt for minimum phase lag, the velocity is frequently non-zero, and you want good transient tracking. In our case, since we have a quite small pendulum, where the velocity can reach high values, it makes more sense to go for an alpha-beta filter.
 
 An attempt was made to implement a discrete time alpha-beta filter. This however made the simulation stop prematurely, the reason being an unbounded derivative state in the adaptive law. Upon further inspection, it could be seen that the velocity behaved quite erratically. This makes it so that we can't feed it back into the feedback laws. 
 
 An attempt was made to use a mass-damper surrogate model, $\tau \ddot{q} + \dot{q} = w$ where $\tau$ is a time constant and w is the process noise. The advantage of this approach is that we can also estimate the velocity. The system becomes:
 
 $$
+\begin{aligned}
+x &=
 \begin{bmatrix}
-A =
+x \\ 
+v \\
+\end{bmatrix}^{T},
+&
+\dot x &= A x + B u,
+&
+y &= C x,
+\\
+A &=
+\begin{bmatrix}
+0 & 1 \\
+0 & -\frac{1}{\tau} \\
+\end{bmatrix},
+&
+B &=
+\begin{bmatrix}
+0 \\
+\frac{1}{\tau}
+\end{bmatrix}^{T},
+&
+C &= \left[1  \\ 0\right],
+\quad
+D = 0
+\end{aligned}
+$$
+
+
 
 
