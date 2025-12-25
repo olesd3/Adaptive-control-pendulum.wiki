@@ -32,7 +32,7 @@ It would then be advantageous to use an observer/filter that didn't require a de
 
 An attempt was made to implement a discrete time alpha-beta filter. This however made the simulation stop prematurely, the reason being an unbounded derivative state in the adaptive law. Upon further inspection, it could be seen that the velocity behaved quite erratically. This makes it so that we can't feed it back into the feedback laws. 
 
-An attempt was made to use a mass-damper surrogate model, $\tau \ddot{q} + \dot{q} = w$ where $\tau$ is a time constant and w is the process noise. The advantage of this approach is that we can also estimate the velocity. The system becomes:
+An attempt was made to implement a continous kalman filter using a mass-damper surrogate model, $\tau \ddot{q} + \dot{q} = w$ where $\tau$ is a time constant and w is the process noise. The system becomes:
 
 $$
 \begin{aligned}
@@ -64,6 +64,7 @@ D = 0
 \end{aligned}
 $$
 
+This result of this was large oscillations in the estimated value for q. This is probably due to the fact that the feedback connection with the rest of the controllaw and adaptation law becomes unstable. It was better to use the noisy measurements directly, even without something as simple as a lowpass filter. This made it so that the input was noisy, but the closed loop behavior was atleast stable. 
 
-
+To avoid that the limit on bandwidth be computational, the P.D-like terms may be calculated at a faster sampling rate, or may be implented using analog circuitry. Accordingly, the actual implementation may involve multiple time-scales, with the P.D.-like terms computed the most often, the feedforward terms computed at a slower rate, and the parameter update performed at a yet slower sampling rate. 
 
