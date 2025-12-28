@@ -1,1 +1,5 @@
 I also wanted to visualize the pendulum, with the pivot, rod and bod all displayed. To do this i choose to use unity, because the engine seems the easiest to use when working in matlab. This engine also had its own built in functionality for gravity and physics. This raises the question: should i use unity for simulating the movement of the pendulum, and only use simulink to calculate the controller input? This would have been best in my opinion, but hard to implement. I instead opted for the approach where i visualized the result post simulation. I simulated the closed loop performance of the system entirely in simulink, saved a timeseries containing the pendulum declination to the workspace, and forwarded this timeseries to unity through a matlab file. In the matlab file i specified geometric shapes, and also established correspondance with unity by using functionality from the library sim3d. I took a lot of insperation from the code example: "https://se.mathworks.com/help/sl3d/report-events-using-event-containers.html?utm_source=chatgpt.com".
+
+
+https://github.com/user-attachments/assets/bcb22751-b192-4e34-a222-84ee3f06991b
+
